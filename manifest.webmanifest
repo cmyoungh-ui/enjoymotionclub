@@ -1,0 +1,17 @@
+{
+  "name": "엔모클 - 엔조이모션클럽",
+  "short_name": "엔모클",
+  "description": "엔조이모션클럽 회원 앱. 오늘 컨디션 체크, 시간표 출석, 내 기록.",
+  "lang": "ko",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FAF7F0",
+  "icons": [
+    { "src": "assets/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
