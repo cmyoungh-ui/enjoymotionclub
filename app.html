@@ -261,7 +261,8 @@
   /* ================= Stats ================= */
   .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
   .stat{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-  .stat span{display:block;font-size:.7rem;font-weight:700;color:var(--muted)}
+  .stat > span{display:block;font-size:.7rem;font-weight:700;color:var(--muted)}
+  .stat strong span{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
   .stat strong{display:block;margin-top:2px;font-size:1.18rem;font-weight:900;letter-spacing:-.04em}
   .stat strong em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:-.01em}
 
@@ -353,9 +354,9 @@
   .hist-time{font-size:.66rem;font-weight:600;color:var(--muted)}
   .hist-mood{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--brand-soft);font-size:.68rem;font-weight:800;color:var(--olive)}
   .hist-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-  .pill{padding:4px 9px;border-radius:999px;background:var(--cream);border:1px solid var(--line-soft);font-size:.68rem;font-weight:700;color:var(--ink-soft)}
-  .pill.score{background:var(--ink);border-color:var(--ink);color:#FFF7DB}
-  .pill.score b{color:var(--brand);font-weight:900}
+  .pill{padding:4px 9px;border-radius:999px;background:var(--cream);border:1px solid var(--line-soft);font-size:.68rem;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .pill.cond{background:var(--ink);border-color:var(--ink);color:#FFF7DB}
+  .pill.cond b{color:var(--brand);font-weight:900}
   .hist-note{margin-top:8px;font-size:.78rem;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
   .empty{padding:22px 16px;border-radius:18px;background:#fff;border:1px dashed rgba(35,32,29,.16);text-align:center;font-size:.8rem;line-height:1.65;color:var(--muted)}
 
@@ -942,7 +943,7 @@
     html += '<div><strong>오늘 체크 완료</strong><span>'+timeText(c.savedAt)+' 저장 · 원장님이 확인합니다</span></div>';
     html += '<button class="done-edit" type="button" id="doneEdit">수정</button>';
     html += '</div>';
-    html += '<div class="done-tags"><span class="pill">'+mo.e+' '+mo.t+'</span><span class="pill score">컨디션 <b>'+c.score+'</b>/5</span>';
+    html += '<div class="done-tags"><span class="pill">'+mo.e+' '+mo.t+'</span><span class="pill cond">컨디션 <b>'+c.score+'</b>/5</span>';
     parts.forEach(function(p){ html += '<span class="pill">'+p+'</span>'; });
     html += '</div>';
     if(c.note){ html += '<p class="done-note">“'+c.note+'”</p>'; }
@@ -1141,7 +1142,7 @@
       var chips = document.createElement('div');
       chips.className = 'hist-chips';
       var sc = document.createElement('span');
-      sc.className = 'pill score';
+      sc.className = 'pill cond';
       sc.innerHTML = '컨디션 <b>'+c.score+'</b>/5';
       chips.appendChild(sc);
       (c.parts.length ? c.parts : ['특별히 없음']).forEach(function(p){
