@@ -360,6 +360,43 @@
   .hist-note{margin-top:8px;font-size:.78rem;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
   .empty{padding:22px 16px;border-radius:18px;background:#fff;border:1px dashed rgba(35,32,29,.16);text-align:center;font-size:.8rem;line-height:1.65;color:var(--muted)}
 
+  /* ================= 신체 능력치(스텟) ================= */
+  .bs-card{
+    padding:15px 15px 13px;border-radius:22px;background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .bs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .bs-score span{display:block;font-size:.62rem;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+  .bs-score strong{display:inline-block;font-size:2rem;font-weight:900;letter-spacing:-.05em;color:#1E293B;line-height:1.15}
+  .bs-score em{
+    font-style:normal;margin-left:7px;font-size:.72rem;font-weight:800;vertical-align:6px;
+    color:#A17808;background:#FBF0CC;padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .bs-score em.down{color:#923E2E;background:#F9E7E1}
+  .bs-score em.flat{color:#8C9591;background:#EFEDE6}
+  .bs-legend{display:flex;flex-direction:column;gap:5px;padding-top:3px;flex:0 0 auto}
+  .bs-legend span{display:inline-flex;align-items:center;gap:6px;font-size:.64rem;font-weight:700;color:var(--muted)}
+  .bs-legend span::before{content:"";width:16px;height:0;border-top:2.4px solid currentColor;border-radius:2px}
+  .bs-legend .lg2{color:#2D5A4C}
+  .bs-legend .lg1{color:#8C9591}
+  .bs-legend .lg1::before{
+    border-top:0;height:2.4px;border-radius:2px;
+    background:repeating-linear-gradient(90deg,#8C9591 0 4px,transparent 4px 7px);
+  }
+  .bs-canvas{margin:2px 0 0}
+  .bs-canvas canvas{display:block;width:100%;height:auto}
+  .bs-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:2px}
+  .bs-num{text-align:center;padding:7px 1px 6px;border-radius:12px;background:#FAF8F4;border:1px solid rgba(30,41,59,.05)}
+  .bs-num b{display:block;font-size:.58rem;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+  .bs-num strong{display:block;font-size:1rem;font-weight:900;color:#1E293B;letter-spacing:-.04em;line-height:1.25}
+  .bs-num em{display:block;font-style:normal;font-size:.56rem;font-weight:800;color:#A17808}
+  .bs-num em.down{color:#B05442}
+  .bs-num em.zero{color:#8C9591}
+  .bs-quote{margin-top:11px;padding:10px 12px;border-radius:14px;background:#F7F4EA;border:1px solid rgba(234,179,8,.3)}
+  .bs-who{display:block;font-size:.6rem;font-weight:800;letter-spacing:.08em;color:#2D5A4C;margin-bottom:3px}
+  .bs-quote p{font-size:.82rem;line-height:1.55;color:#1E293B;letter-spacing:-.01em}
+  .bs-foot{margin-top:7px;text-align:center;font-size:.66rem;color:var(--muted);font-weight:600}
+
   /* ================= Demo note ================= */
   .demo-note{
     display:flex;align-items:flex-start;gap:7px;
@@ -545,6 +582,32 @@
         <p class="stamp-msg" id="stampMsg">9회 더 채우면 이번 달 목표 달성!</p>
       </div>
 
+      <section class="block" id="bodyStatBlock">
+        <div class="sec-head"><h2>신체 능력치</h2><span class="sec-hint" id="bsRound">5대 스텟</span></div>
+        <div class="bs-card" id="bsCard">
+          <div class="bs-top">
+            <div class="bs-score">
+              <span>종합 점수</span>
+              <strong id="bsAvg">–</strong><em id="bsDelta">–</em>
+            </div>
+            <div class="bs-legend" aria-hidden="true">
+              <span class="lg2">2차</span>
+              <span class="lg1">1차</span>
+            </div>
+          </div>
+          <div class="bs-canvas">
+            <canvas id="bsChart" role="img" aria-label="5대 신체 능력치 오각형 레이더 차트"></canvas>
+          </div>
+          <div class="bs-nums" id="bsNums"></div>
+          <div class="bs-quote">
+            <span class="bs-who" id="bsCoach">단지쌤 한마디</span>
+            <p id="bsComment"></p>
+          </div>
+        </div>
+        <p class="empty" id="bsEmpty" hidden>아직 스텟 측정 기록이 없어요.<br>원장님이 1차 측정을 하면 여기에 그래프가 나타나요.</p>
+        <p class="bs-foot" id="bsFoot">매년 12월 정기 평가로 1년 변화를 기록해요</p>
+      </section>
+
       <section class="block">
         <div class="sec-head"><h2>최근 컨디션 기록</h2><span class="sec-hint" id="condCount">2건</span></div>
         <div class="history-list" id="historyList"></div>
@@ -587,6 +650,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="assets/stats-store.js"></script>
+<script src="assets/stats-chart.js"></script>
 <script>
 (function(){
   'use strict';
@@ -773,6 +838,9 @@
   var memberSheet = $('memberSheet');
   var sheetBackdrop = $('sheetBackdrop');
   var memberList = $('memberList');
+  var bsCard = $('bsCard'), bsEmpty = $('bsEmpty'), bsChart = $('bsChart');
+  var bsAvg = $('bsAvg'), bsDelta = $('bsDelta'), bsComment = $('bsComment');
+  var bsCoach = $('bsCoach'), bsRound = $('bsRound'), bsNums = $('bsNums'), bsFoot = $('bsFoot');
 
   var form = {mood:null, score:null, parts:[]};
   var selectedDay = (todayDow >= 1 && todayDow <= 6) ? todayDow : 1;
@@ -1159,6 +1227,83 @@
     });
   }
 
+  /* ---------- tab 3 신체 능력치(스텟) ---------- */
+  function avgOf(stats, which){
+    if(!stats || !stats.length) return 0;
+    var sum = 0;
+    for(var i=0;i<stats.length;i++) sum += Number(stats[i][which] || 0);
+    return sum / stats.length;
+  }
+
+  /* 관리자 화면(admin.html)이 저장한 스텟을 이름으로 찾아온다 */
+  function bodyStatsOf(){
+    if(!window.EnmoStats) return null;
+    var m = cur();
+    var sm = EnmoStats.findByName(m.name);
+    if(!sm || !sm.record || !sm.record.stats || !sm.record.stats.length) return null;
+    return sm;
+  }
+
+  function drawBodyChart(stats){
+    if(!bsChart || !window.EnmoChart) return;
+    var W = Math.round(bsChart.parentNode.clientWidth || 0);
+    if(W < 60) return;                       /* 숨겨진 탭에서는 폭이 0 */
+    var H = Math.round(W * 0.96);
+    var dpr = Math.min(3, window.devicePixelRatio || 2);
+    bsChart.width = Math.round(W * dpr);
+    bsChart.height = Math.round(H * dpr);
+    bsChart.style.width = W + 'px';
+    bsChart.style.height = H + 'px';
+    var ctx = bsChart.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var rad = Math.min(W * 0.255, H * 0.335);
+    EnmoChart.radar(ctx, {
+      cx: W / 2, cy: H * 0.47, rad: rad,
+      stats: stats, k: Math.max(0.45, rad / 168),
+      nameSize: 14, valSize: 12.5, valueStyle: 'score'
+    });
+  }
+
+  function renderBodyStats(){
+    var sm = bodyStatsOf();
+    if(!sm){
+      bsCard.hidden = true;
+      bsEmpty.hidden = false;
+      bsFoot.hidden = true;
+      bsRound.textContent = '5대 스텟';
+      return;
+    }
+    var stats = sm.record.stats;
+    bsCard.hidden = false;
+    bsEmpty.hidden = true;
+    bsFoot.hidden = false;
+    bsRound.textContent = sm.record.label || '5대 스텟';
+
+    var before = avgOf(stats, 'before'), after = avgOf(stats, 'after');
+    var diff = after - before;
+    bsAvg.textContent = after.toFixed(1);
+    bsDelta.textContent = (diff > 0 ? '▲ ' : (diff < 0 ? '▼ ' : '± ')) + Math.abs(diff).toFixed(1);
+    bsDelta.className = diff < 0 ? 'down' : (diff === 0 ? 'flat' : '');
+    bsCoach.textContent = (sm.record.coach || '단지쌤') + ' 한마디';
+    bsComment.textContent = sm.record.comment || '다음 측정 때 또 얼마나 늘었는지 볼까요?';
+
+    bsNums.innerHTML = '';
+    stats.forEach(function(s){
+      var dl = s.after - s.before;
+      var el = document.createElement('div');
+      el.className = 'bs-num';
+      var n = document.createElement('b'); n.textContent = s.name;
+      var v = document.createElement('strong'); v.textContent = s.after;
+      var e = document.createElement('em');
+      e.textContent = dl > 0 ? '▲' + dl : (dl < 0 ? '▼' + (-dl) : '±0');
+      e.className = dl < 0 ? 'down' : (dl === 0 ? 'zero' : '');
+      el.appendChild(n); el.appendChild(v); el.appendChild(e);
+      bsNums.appendChild(el);
+    });
+    drawBodyChart(stats);
+  }
+
   /* ---------- member sheet ---------- */
   function renderMembers(){
     memberList.innerHTML = '';
@@ -1218,7 +1363,7 @@
     });
     window.scrollTo(0,0);
     if(name === 'schedule'){ renderStats(); renderStrip(); renderClasses(); }
-    if(name === 'history'){ renderStamps(); renderHistory(); }
+    if(name === 'history'){ renderStamps(); renderHistory(); renderBodyStats(); }
   }
 
   /* ---------- save ---------- */
@@ -1286,6 +1431,21 @@
     renderClasses();
     renderStamps();
     renderHistory();
+    renderBodyStats();
+  }
+
+  /* 신체 능력치: 창자가 바뀌거나 관리자 화면에서 값이 바뀌면 다시 그리기 */
+  var bsResizeT;
+  window.addEventListener('resize', function(){
+    clearTimeout(bsResizeT);
+    bsResizeT = setTimeout(function(){
+      if(!$('view-history').hidden) renderBodyStats();
+    }, 180);
+  });
+  if(window.EnmoStats && EnmoStats.subscribe){
+    EnmoStats.subscribe(function(){
+      if(!$('view-history').hidden) renderBodyStats();
+    });
   }
 
   buildForm();

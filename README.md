@@ -2,6 +2,24 @@
 
 `index.html` 하나로 완결되는 반응형 원페이지 시안입니다. 별도 빌드나 서버 없이 브라우저에서 파일을 열면 바로 보입니다.
 
+## 회원 스텟 시스템 (2026-12 추가)
+
+| 파일 | 설명 |
+| --- | --- |
+| `admin.html` | **원장님 전용** 스텟 입력 · 카톡 리포트/포토카드 PNG 발급 (1080×1350, 1100×1700) |
+| `app.html` | 회원 앱 — `내 기록` 탭에 5대 스텟 레이더(1차 점선 vs 2차 실선) 표시 |
+| `assets/stats-store.js` | 스텟 데이터 저장소 (지금은 `localStorage`, 나중에 Supabase로 교체) |
+| `assets/stats-chart.js` | 레이더 차트·자간 글자 등 Canvas 공통 그리기 도구 |
+
+- **주소**: `https://cmyoungh-ui.github.io/enjoymotionclub/admin.html` · `/app.html`
+- 두 화면은 같은 브라우저의 `localStorage` 키(`enmocl.stats.v1`)를 공유합니다. 회원 앱은 **회원 이름**으로 스텟을 찾습니다.
+- 5대 스텟: 유연성 · 코어 · 근력 · 밸런스 · 심폐 (100점 만점, 키·체중은 재지 않음)
+- 운영: **등록 시 1차 측정 → 매년 12월 정기 평가에서 2차 측정** (1년 변화를 카드 한 장으로)
+- 생년월일·연락처 같은 민감 정보는 이 시스템에 넣지 않았습니다.
+- 데이터 옮기기: `admin.html`의 `JSON 백업`으로 내려받고 `불러오기`로 되살립니다.
+- **DB 연결 시**: `assets/stats-store.js`의 `load()`·`save()`만 서버 통신으로 바꾸면 화면 코드는 그대로 씁니다. 권장 테이블 구조는 파일 상단 주석 참고.
+- `index.html`·`intake.html`에서는 두 화면으로 가는 링크를 일부러 노출하지 않았습니다(검색 노출 방지 `noindex`).
+
 ## 미리보기
 
 - **공개 주소: https://cmyoungh-ui.github.io/enjoymotionclub/**
