@@ -323,8 +323,8 @@
     <section class="card" aria-labelledby="s3">
       <h2 id="s3"><span class="num">03</span> 운동 목표 <small>복수 선택</small></h2>
       <div class="chips" role="group" aria-label="운동 목표">
-        <label class="chip"><input type="checkbox" name="goal" value="체형·자세 교정"><span>체형·자세 교정</span></label>
-        <label class="chip"><input type="checkbox" name="goal" value="통증·뻐근함 완화"><span>통증·뻐근함 완화</span></label>
+        <label class="chip"><input type="checkbox" name="goal" value="체형·자세 관리"><span>체형·자세 관리</span></label>
+        <label class="chip"><input type="checkbox" name="goal" value="뻐근함·불편감 줄이기"><span>뻐근함·불편감 줄이기</span></label>
         <label class="chip"><input type="checkbox" name="goal" value="코어·근력 강화"><span>코어·근력 강화</span></label>
         <label class="chip"><input type="checkbox" name="goal" value="유연성 향상"><span>유연성 향상</span></label>
         <label class="chip"><input type="checkbox" name="goal" value="스트레스·컨디션 관리"><span>스트레스·컨디션 관리</span></label>
@@ -333,10 +333,10 @@
 
     <!-- 04 핸즈온 -->
     <section class="card" aria-labelledby="s4">
-      <h2 id="s4"><span class="num">04</span> 수업 중 자세 교정(핸즈온) 안내 <small>하나만</small></h2>
+      <h2 id="s4"><span class="num">04</span> 수업 중 자세 안내(핸즈온) <small>하나만</small></h2>
       <p class="hint">동작을 잡아 드리는 게 편하신지, 말로만 안내받는 게 편하신지 알려 주세요.</p>
-      <div class="chips stack" role="radiogroup" aria-label="수업 중 자세 교정(핸즈온) 선호">
-        <label class="chip radio"><input type="radio" name="handson" value="괜찮아요"><span>괜찮아요 <em>필요 시 가벼운 자세 교정 터치</em></span></label>
+      <div class="chips stack" role="radiogroup" aria-label="수업 중 자세 안내(핸즈온) 선호">
+        <label class="chip radio"><input type="radio" name="handson" value="괜찮아요"><span>괜찮아요 <em>필요 시 가벼운 자세 안내 터치</em></span></label>
         <label class="chip radio"><input type="radio" name="handson" value="말로만 안내"><span>말로만 안내해 주세요 <em>직접 터치 없이 구두 안내</em></span></label>
       </div>
       <p class="hint" style="margin-top:12px">수업 중에도 언제든 편하게 말씀 주시면 바로 맞춰 드립니다.</p>
@@ -344,7 +344,7 @@
 
     <!-- 05 H -->
     <section class="card" aria-labelledby="s5">
-      <h2 id="s5"><span class="num">05</span> 병력 및 통증 <small>H · History</small></h2>
+      <h2 id="s5"><span class="num">05</span> 병력 및 불편한 곳 <small>H · History</small></h2>
       <p class="hint">지금 불편한 곳만 골라 주셔도 충분해요. 모르는 항목은 비워 두세요.</p>
 
       <div class="sub">
@@ -359,30 +359,31 @@
       </div>
 
       <div class="sub">
-        <h3>통증 성격</h3>
-        <div class="chips" role="radiogroup" aria-label="통증 성격">
-          <label class="chip radio"><input type="radio" name="painType" value="만성"><span>만성 · 오래됨</span></label>
-          <label class="chip radio"><input type="radio" name="painType" value="급성"><span>급성 · 최근 시작</span></label>
+        <h3>불편한 양상</h3>
+        <div class="chips" role="radiogroup" aria-label="불편한 양상">
+          <label class="chip radio"><input type="radio" name="painType" value="오래된 불편"><span>오래된 불편</span></label>
+          <label class="chip radio"><input type="radio" name="painType" value="최근 생긴 불편"><span>최근 생긴 불편</span></label>
         </div>
         <div class="chips" role="radiogroup" aria-label="저림·찌릿함">
           <label class="chip radio"><input type="radio" name="tingle" value="있음"><span>저림·찌릿함 있음</span></label>
           <label class="chip radio"><input type="radio" name="tingle" value="없음"><span>없음</span></label>
         </div>
+        <p class="hint" style="margin-top:10px">최근 다치셨거나 저림·마비가 있으면, 수업 전에 병원 진료를 먼저 권해 드려요.</p>
       </div>
 
       <div class="sub">
-        <h3>통증 정도 <span>0 = 없음 · 10 = 참기 힘들 정도</span></h3>
+        <h3>불편한 정도 <span>0 = 없음 · 10 = 참기 힘들 정도</span></h3>
         <div class="nrs">
           <div class="nrs-value"><b id="nrsOut">0</b><span>/ 10</span></div>
-          <input id="nrs" name="nrs" type="range" min="0" max="10" step="1" value="0" aria-label="통증 정도 0에서 10">
-          <div class="nrs-scale"><span>없음</span><span>매우 심함</span></div>
+          <input id="nrs" name="nrs" type="range" min="0" max="10" step="1" value="0" aria-label="불편한 정도 0에서 10">
+          <div class="nrs-scale"><span>없음</span><span>매우 불편</span></div>
         </div>
       </div>
 
       <div class="sub">
         <h3>과거 수술 · 디스크 · 골절 · 관절 질환</h3>
         <div class="fields" style="margin-top:10px">
-          <textarea id="history" name="history" placeholder="예: 2021년 무릎 반월상연골 수술, 허리 디스크 진단 (없으면 ‘없음’)"></textarea>
+          <textarea id="history" name="history" placeholder="예: 2021년 무릎 수술, 허리 디스크로 병원 진료 (없으면 ‘없음’)"></textarea>
         </div>
       </div>
 
@@ -409,7 +410,7 @@
     </section>
 
     <p class="tail">
-      <b>안전 안내</b> — 이 문진표는 안전한 운동 지도를 위한 참고 자료이며, 의학적 진단이나 치료를 대체하지 않습니다. 수업 중 통증이 심해지면 바로 알려 주세요. 문의는 <a href="tel:+821025270318">010-2527-0318</a>로 주세요.
+      <b>안전 안내</b> — 이 문진표는 안전한 운동 설계를 위한 참고 자료이며, 의학적 진단이나 치료를 대체하지 않습니다. 최근 다치셨거나 저림·마비, 심한 통증이 있으면 수업 전에 병원 진료를 먼저 권해 드립니다. 수업 중 불편해지면 바로 알려 주세요. 문의는 <a href="tel:+821025270318">010-2527-0318</a>로 주세요.
     </p>
   </form>
 </main>
@@ -503,8 +504,8 @@
     var pLine = [];
     if (pt) pLine.push(pt);
     if (tg) pLine.push("저림·찌릿함 " + tg);
-    if (pLine.length) lines.push("통증성격: " + pLine.join(" / "));
-    lines.push("통증정도: " + nrs.value + " / 10");
+    if (pLine.length) lines.push("불편양상: " + pLine.join(" / "));
+    lines.push("불편정도: " + nrs.value + " / 10");
 
     if (val("history")) lines.push("병력: " + val("history"));
     if (val("meds")) lines.push("복용약물·임신: " + val("meds"));
